@@ -137,6 +137,9 @@ footer{padding-bottom:96px!important}
 </style>
 
 <style id="short-screens">
+#sit{grid-template-columns:1fr!important}@media (min-width:700px){#sit{grid-template-columns:repeat(2,1fr)!important}}@media (min-width:1240px){#sit{grid-template-columns:repeat(4,1fr)!important}}
+@media (min-width:761px){.sitbtn{padding:10px 12px!important;gap:10px!important}.sitbtn .sb-icon{width:36px!important;height:36px!important}.sitbtn > span:last-child > span:first-child{font-size:15px!important}.sitbtn .sb-hint{font-size:12.5px!important}}
+
 body{text-wrap:pretty}
 
 #rail .svc .ph{max-height:max(180px,calc(100svh - 440px))}
@@ -491,7 +494,7 @@ var data = [
         { right: "Отримати копію ухвали суду", action: "Копію вручають обов’язково, до початку обшуку. Перевірте адресу, перелік речей, які шукають, і строк дії ухвали." },
         { right: "Не давати пояснень", action: "Ст. 63 Конституції України: ви не зобов’язані свідчити проти себе та близьких родичів. Скажіть, що чекаєте на адвоката." },
         { right: "Записати зауваження до протоколу", action: "Не підписуйте, не прочитавши. Кожне порушення, від вилучення зайвого до тиску, фіксуйте в протоколі письмово." }] },
-      { id: "detain", label: "Затримали близьку людину", hint: "Знайдемо і доб’ємося допуску", title: "Права затриманого і що робити вам", rights: [
+      { id: "detain", label: "Затримали близького", hint: "Знайдемо і доб’ємося допуску", title: "Права затриманого і що робити вам", rights: [
         { right: "На захисника з моменту затримання", action: "Відмовити затриманому в адвокаті не можуть. Ми доб’ємося допуску й будемо присутні під час кожної слідчої дії." },
         { right: "Знати, де перебуває людина", action: "Про затримання зобов’язані повідомити близьких. Зафіксуйте, хто саме затримав, о котрій годині та куди доставлено." },
         { right: "Мовчати до приїзду адвоката", action: "Ні затриманий, ні ви не зобов’язані давати пояснень. Усі відомі вам обставини затримання викладіть адвокату." }] },

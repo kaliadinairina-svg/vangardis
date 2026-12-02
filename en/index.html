@@ -140,6 +140,9 @@ footer{padding-bottom:96px!important}
 </style>
 
 <style id="short-screens">
+#sit{grid-template-columns:1fr!important}@media (min-width:700px){#sit{grid-template-columns:repeat(2,1fr)!important}}@media (min-width:1240px){#sit{grid-template-columns:repeat(4,1fr)!important}}
+@media (min-width:761px){.sitbtn{padding:10px 12px!important;gap:10px!important}.sitbtn .sb-icon{width:36px!important;height:36px!important}.sitbtn > span:last-child > span:first-child{font-size:15px!important}.sitbtn .sb-hint{font-size:12.5px!important}}
+
 body{text-wrap:pretty}
 
 #rail .svc .ph{max-height:max(180px,calc(100svh - 440px))}
@@ -494,11 +497,11 @@ var data = [
         { right: "Receive a copy of the court order", action: "A copy must be handed to you before the search begins. Check the address, the list of items being sought and the date the order expires." },
         { right: "Give no explanations", action: "Art. 63 of the Constitution of Ukraine: you need not testify against yourself or close relatives. Say you are waiting for your attorney." },
         { right: "Record objections in the protocol", action: "Do not sign anything unread. Put every violation in writing, from the seizure of items not listed to pressure placed on you." }] },
-      { id: "detain", label: "Someone close was arrested", hint: "We find them and get access", title: "A detainee\u2019s rights and what you should do", rights: [
+      { id: "detain", label: "A loved one detained", hint: "We find them, get access", title: "A detainee\u2019s rights and what you should do", rights: [
         { right: "A defense attorney from the moment of arrest", action: "A detainee cannot be denied an attorney. We will secure access and be present at every investigative action." },
         { right: "Know where the person is held", action: "Relatives must be notified of an arrest. Record who made it, at what time, and where the person was taken." },
         { right: "Stay silent until the attorney arrives", action: "Neither the detainee nor you are obliged to give explanations. Tell the attorney everything you know about the arrest." }] },
-      { id: "call", label: "Summoned for questioning", hint: "We prepare you and come along", title: "Your rights before questioning", rights: [
+      { id: "call", label: "Called for questioning", hint: "We prepare and go with you", title: "Your rights before questioning", rights: [
         { right: "Know your status", action: "Check the summons: are you called as a witness or as a suspect? Both your rights and the defense strategy depend on it." },
         { right: "Attend with an attorney", action: "Even a witness has the right to legal assistance. Nobody walks into questioning unprepared: the position is agreed beforehand." },
         { right: "Not testify against yourself or family", action: "Art. 63 of the Constitution of Ukraine applies during questioning too: you may decline to answer anything that could harm you." }] },

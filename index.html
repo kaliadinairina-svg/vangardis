@@ -178,12 +178,12 @@ header.glass.hdr-solid{background:rgba(18,16,14,.86)}
 <style id="fix-steps">@media (max-width:760px){.steps-col{padding:0!important;flex-basis:100%!important}.steps-col>div{max-width:none!important}}.sitbtn{background:rgba(237,230,218,.05);border:1px solid rgba(237,230,218,.16);color:#EDE6DA;transition:background-color .22s ease,border-color .22s ease,color .22s ease}.sb-hint{color:#CFC6B8;transition:color .22s ease}.sb-icon{background:rgba(237,230,218,.08);transition:background-color .22s ease}.sitbtn[aria-selected="true"]{background:#E3A82B;border-color:#E3A82B;color:#14110D}.sitbtn[aria-selected="true"] .sb-hint{color:#3A2F1E}.sitbtn[aria-selected="true"] .sb-icon{background:rgba(20,17,13,.12)}.sitbtn:hover{border-color:rgba(227,168,43,.7)}a,button,.tag,.navlink,.svc,.svc-call{transition:color .2s ease,background-color .2s ease,border-color .2s ease,opacity .2s ease}@keyframes swIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.sw-in{animation:swIn .26s ease both}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}#cursorRing{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(227,168,43,.75);border-radius:999px;pointer-events:none;z-index:9999;opacity:0;transform:translate3d(-100px,-100px,0) scale(.6);transition:opacity .18s ease,transform .18s ease,border-color .18s ease,width .18s ease,height .18s ease;will-change:transform}#cursorRing.on{opacity:1}#cursorRing.big{width:54px;height:54px;margin:-27px 0 0 -27px;border-color:rgba(242,193,78,.9)}@media (hover:none),(pointer:coarse){#cursorRing{display:none}}@media (prefers-reduced-motion:reduce){#cursorRing{display:none}}.htitle .hl{display:inline-block}.htitle.pre .hl{opacity:0}.htitle.go .hl{animation:hBlur 1s cubic-bezier(.22,.7,.28,1) .5s both}.htitle.go .hl2{animation-delay:.78s}@keyframes hBlur{from{opacity:0;filter:blur(10px);transform:translateY(8px)}60%{opacity:1}to{opacity:1;filter:none;transform:none}}.htitle .hgold{color:#E3A82B}.htitle.pre .hgold,.htitle.go .hgold{color:#EDE6DA}.htitle.go .hgold{animation:hBlur 1s cubic-bezier(.22,.7,.28,1) .78s both,hGold 1.5s ease 1.6s forwards}@keyframes hGold{from{color:#EDE6DA}to{color:#E3A82B}}@media (prefers-reduced-motion:reduce){.htitle .hl{opacity:1!important;animation:none!important}.htitle .hgold{color:#E3A82B!important}}
 .navbtn{width:52px;height:52px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
 transition:background-color .2s ease,border-color .2s ease,color .2s ease,opacity .25s ease,transform .12s ease}
-.navbtn-ghost{border:1px solid #E3A82B;background:transparent;color:#EDE6DA}
+.navbtn-ghost{border:1px solid #E3A82B;background:transparent;color:#E3A82B}
 .navbtn-ghost:hover{background:rgba(227,168,43,.14);border-color:#E3A82B}
 .navbtn-solid{border:0;background:#E3A82B;color:#14110D}
 .navbtn-solid:hover{background:#F2C14E}
 .navbtn:active{transform:scale(.94)}
-.navbtn[disabled]{opacity:.3;cursor:default}
+.navbtn[disabled],.navbtn[disabled]:hover,.navbtn-solid[disabled],.navbtn-solid[disabled]:hover{opacity:1;cursor:default;background:transparent;border:1px solid rgba(227,168,43,.28);color:rgba(227,168,43,.45)}
 .navbtn[disabled]:hover{background:transparent;border-color:rgba(227,168,43,.7)}
 .navbtn-solid[disabled]:hover{background:#E3A82B}
 .logo span:first-child{transition:color .2s ease}
@@ -700,13 +700,14 @@ render();
     function upd(){
       var max=r.scrollWidth-r.clientWidth,
           atStart=r.scrollLeft<=2, atEnd=r.scrollLeft>=max-2||max<=2;
-      prev.disabled=atStart; next.disabled=atEnd;
+      prev.disabled=false; next.disabled=false; r._atStart=atStart; r._atEnd=atEnd;
       r.style.setProperty("--fadeL","0px");
       r.style.setProperty("--fadeR",atEnd?"0px":"90px");
     }
     r.addEventListener("scroll",upd,{passive:true});
     window.addEventListener("resize",upd,{passive:true});
     upd();
+    next.parentElement.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;r.__touched=true;var max=r.scrollWidth-r.clientWidth;if(t===next&&r.scrollLeft>=max-2){e.stopPropagation();r.scrollTo({left:0,behavior:"smooth"})}else if(t===prev&&r.scrollLeft<=2){e.stopPropagation();r.scrollTo({left:max,behavior:"smooth"})}},true);
   }
   wire("rail","rail"); wire("team","team-list"); wire("cases","cases-list");
 })();</script>

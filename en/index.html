@@ -167,6 +167,10 @@ footer{padding-bottom:96px!important}
 #cases-list .c-sit,#cases-list .c-done,#cases-list .c-res{padding:11px 16px!important}
 #cases-list .c-sit p:last-child,#cases-list .c-done p:last-child,#cases-list .c-res p:last-child{font-size:14px!important;line-height:1.5!important}
 }
+/* services: price row aligned across cards whatever the text length */
+#rail .svc > div:last-child{flex:1;display:flex;flex-direction:column}
+#rail .svc > div:last-child > p:nth-child(2){margin-bottom:16px!important}
+#rail .svc > div:last-child > div{margin-top:auto!important}
 /* smart sticky header: hides on scroll down, returns on scroll up */
 header.glass{position:fixed!important;transition:transform .35s cubic-bezier(.22,.7,.28,1),background-color .3s ease}
 header.glass.hdr-hide{transform:translate(-50%,calc(-100% - 32px))!important}

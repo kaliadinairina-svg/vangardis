@@ -102,7 +102,7 @@ python3 -m http.server 8000
 
 ## Фотографії та ліцензії
 
-**Усі фотографії** з [Unsplash](https://unsplash.com), за [ліцензією Unsplash](https://unsplash.com/license).
+Фотографії з [Unsplash](https://unsplash.com), за [ліцензією Unsplash](https://unsplash.com/license). Відео першого екрана і фото до карток «Захист бізнесу» та «ДТП з потерпілими» створені в Gemini.
 Зображення кадровані під пропорції відповідних блоків; ч/б тонування задане стилями сайту.
 
 ---

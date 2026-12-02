@@ -122,13 +122,11 @@ footer{padding-bottom:96px!important}
 .hero-facts li{display:inline-flex;align-items:center;gap:10px}
 .hf-ic{display:inline-flex;justify-content:center;flex:none;color:#E3A82B}
 @media (max-width:600px){.hero-facts{flex-direction:column;gap:10px}.hf-ic{width:15px}}
-/* rights: divider fills on tab switch */
-#rights li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:#E3A82B;transform:scaleX(0);transform-origin:left center}
+/* rights: items appear one by one on tab switch */
 #rights.sw-in{animation:none}
-#rights.sw-in li::before{animation:rFill .6s cubic-bezier(.22,.7,.28,1) forwards;animation-delay:calc(var(--i) * 180ms)}
-#rights.sw-in li>*{animation:swIn .4s ease both;animation-delay:calc(var(--i) * 120ms + 80ms)}
-@keyframes rFill{to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){#rights li::before{transform:scaleX(1)}#rights.sw-in li::before,#rights.sw-in li>*{animation:none}}
+#rights.sw-in li{animation:rIn .5s cubic-bezier(.22,.7,.28,1) both;animation-delay:calc(var(--i) * 140ms)}
+@keyframes rIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#rights.sw-in li{animation:none}}
 /* cards fit the screen height */
 #rail .svc .ph{max-height:max(200px,calc(100svh - 400px))}
 #team-list > article .ph{max-height:max(220px,calc(100svh - 380px))}

@@ -358,7 +358,7 @@ font:600 16px Manrope,sans-serif;transition:background-color .18s ease,color .18
 <p style="flex: 999 1 640px; margin: 0; font: 500 clamp(30px, 3.2vw, 46px)/1.2 'Cormorant SC', serif; color: #EDE6DA">Ми не обіцяємо результат справи: цього не може зробити жоден чесний адвокат. <span style="color: #E3A82B">Ми обіцяємо, що жодне порушення не залишиться непоміченим.</span></p>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px; margin-top: 80px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px; margin-top: 80px" id="facts">
 <div class="glass" style="border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; gap: 18px">
 <span aria-hidden="true" style="display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(227,168,43,.12); border: 1px solid rgba(227,168,43,.35); color: #E3A82B"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
 <span style="display: flex; flex-direction: column; gap: 8px"><span style="font: 600 23px/1.2 'Cormorant SC', serif; color: #EDE6DA">Цілодобово на зв’язку</span><span style="font: 400 15px/1.55 Manrope, sans-serif; color: #A8A092">Телефонуйте вночі, у вихідні та свята, коли б щось не сталося.</span></span>
@@ -523,11 +523,11 @@ var services = [
       { kind: C, price: "від 15 000 грн", when: "Повідомили про підозру", title: "Захист підозрюваного", img: "images/service-02.webp", text: "Будуємо лінію захисту з першого дня: від запобіжного заходу до суду.", light: "60% 20%" },
       { kind: C, price: "від 25 000 грн", when: "Перевірка в компанії", title: "Захист бізнесу", img: "images/service-03.webp", text: "Перевірки БЕБ, ДБР, НАБУ. Захист керівників у податкових і господарських справах.", light: "70% 30%" },
       { kind: C, price: "від 10 000 грн", when: "Справа пов’язана зі службою", title: "Військові справи", img: "images/service-04.jpg", text: "СЗЧ, непокора, конфлікти з командуванням. Розберемося без осуду і покажемо варіанти.", light: "45% 35%" },
-      { kind: C, price: "від 12 000 грн", when: "Сталася ДТП", title: "ДТП з потерпілими", img: "images/service-05.webp", text: "Захищаємо водіїв: експертизи, примирення, відшкодування.", light: "50% 20%" },
+      { kind: C, price: "від 12 000 грн", when: "Сталася ДТП", title: "ДТП з потерпілими", img: "images/service-05.webp", pos: "50% 28%", text: "Захищаємо водіїв: експертизи, примирення, відшкодування.", light: "50% 20%" },
       { kind: C, price: "від 30 000 грн", when: "Викликають до НАБУ", title: "Корупційні справи", img: "images/service-06.webp", text: "Провадження НАБУ і ВАКС: аудіоконтроль, експертизи, великі застави.", light: "40% 15%" },
-      { kind: C, price: "від 8 000 грн", when: "Я потерпілий", title: "Представництво потерпілих", img: "images/service-07.webp", text: "Доб’ємося, щоб справу розслідували, а шкоду — відшкодували.", light: "75% 25%" },
+      { kind: C, price: "від 8 000 грн", when: "Я потерпілий", title: "Представництво потерпілих", img: "images/service-07.webp", pos: "55% 72%", zoom: "1.18", text: "Доб’ємося, щоб справу розслідували, а шкоду — відшкодували.", light: "75% 25%" },
       { kind: C, price: "від 15 000 грн", when: "Справа вже в суді", title: "Апеляція та касація", img: "images/service-08.webp", text: "Підключаємося після іншого адвоката. За 5 робочих днів кажемо, чи є підстави.", light: "35% 30%" },
-      { kind: S, price: "від 5 000 грн", when: "Протокол за ст. 130 КУпАП", title: "Адміністративні справи", img: "images/service-09.webp", text: "Оскаржуємо протоколи й постанови, захищаємо в суді.", light: "55% 30%" },
+      { kind: S, price: "від 5 000 грн", when: "Протокол за ст. 130 КУпАП", title: "Адміністративні справи", img: "images/service-09.webp", pos: "50% 34%", text: "Оскаржуємо протоколи й постанови, захищаємо в суді.", light: "55% 30%" },
       { kind: S, price: "від 5 000 грн", when: "Проблеми з ТЦК", title: "Військове право", img: "images/service-10.webp", text: "Відстрочки, оскарження рішень ТЦК і ВЛК, захист прав військових.", light: "65% 20%" },
       { kind: S, price: "від 10 000 грн", when: "Справу закрили", title: "Відшкодування шкоди", img: "images/service-11.webp", text: "Компенсація за незаконне затримання, обшук чи переслідування.", light: "40% 40%" },
       { kind: S, price: "від 20 000 грн", when: "Пройдено всі інстанції", title: "Скарги до ЄСПЛ", img: "images/service-12.webp", text: "Готуємо заяву до Європейського суду з прав людини.", light: "50% 25%" }
@@ -588,7 +588,7 @@ ${s.isSuspect?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 document.getElementById("rail").innerHTML = services.map(function (sv) { return `
 <div role="listitem" class="svc" style="flex: 0 0 clamp(280px, 28vw, 360px); scroll-snap-align: start; text-decoration: none; color: #EDE6DA; display: flex; flex-direction: column; gap: 18px">
 <div class="ph" style="aspect-ratio: 4 / 5; border-radius: 20px; background: radial-gradient(90% 70% at ${sv.light}, #5f584f 0%, #2b2723 50%, #121110 100%)">
-<img loading="lazy" decoding="async" class="photo" src="${sv.img}" alt="">
+<img loading="lazy" decoding="async" class="photo" src="${sv.img}" alt="" style="object-position: ${sv.pos||"50% 50%"};${sv.zoom?" transform: scale("+sv.zoom+"); transform-origin: "+sv.pos+";":""}">
 <span class="glass" style="position: absolute; top: 16px; left: 16px; right: 16px; border-radius: 14px; padding: 10px 14px; font: 600 13px/1.4 Manrope, sans-serif; color: #EDE6DA"><span style="display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #F2C14E">${sv.kind}</span>${sv.when}</span>
 </div>
 <div>
@@ -920,5 +920,6 @@ h.addEventListener('focusin',function(){h.classList.remove('hdr-hide');});upd();
 els.forEach(function(e){e.style.minHeight="";});els.forEach(function(e){m=Math.max(m,e.getBoundingClientRect().height);});els.forEach(function(e){e.style.minHeight=m+"px";});});}
 eq();addEventListener("resize",eq);if(document.fonts)document.fonts.ready.then(eq);})();
 </script>
+<script>(function(){function eq(){var t=[].map.call(document.querySelectorAll("#facts > .glass"),function(c){return c.querySelector("span[style*=Cormorant]")}).filter(Boolean);t.forEach(function(e){e.style.minHeight=""});var top={};t.forEach(function(e){var y=Math.round(e.getBoundingClientRect().top);(top[y]=top[y]||[]).push(e)});Object.keys(top).forEach(function(y){var g=top[y],m=0;g.forEach(function(e){m=Math.max(m,e.offsetHeight)});g.forEach(function(e){e.style.minHeight=m+"px"})})}eq();addEventListener("resize",eq);document.fonts&&document.fonts.ready.then(eq)})();</script>
 </body>
 </html>

@@ -140,7 +140,7 @@ footer{padding-bottom:96px!important}
 .rail-count{min-width:92px;text-align:center;font:600 15px/1 Manrope,sans-serif;letter-spacing:.06em;color:#8E8678;font-variant-numeric:tabular-nums}
 .rail-count b{font-weight:600;color:#E3A82B}
 /* cases: blurred background + denser cards */
-#cases > .ph > img{filter:blur(8px) grayscale(1) brightness(.85);transform:scale(1.06)}
+#cases > .ph > img{filter:blur(2px) grayscale(1) brightness(.8);transform:scale(1.02)}
 #cases-list > article.glass{background:rgba(18,16,14,.82)}
 #cases-list .c-sit,#cases-list .c-done,#cases-list .c-res{background:rgba(237,230,218,.04)!important}
 </style>
@@ -167,6 +167,11 @@ footer{padding-bottom:96px!important}
 #cases-list .c-sit,#cases-list .c-done,#cases-list .c-res{padding:11px 16px!important}
 #cases-list .c-sit p:last-child,#cases-list .c-done p:last-child,#cases-list .c-res p:last-child{font-size:14px!important;line-height:1.5!important}
 }
+/* smart sticky header: hides on scroll down, returns on scroll up */
+header.glass{position:fixed!important;transition:transform .35s cubic-bezier(.22,.7,.28,1),background-color .3s ease}
+header.glass.hdr-hide{transform:translate(-50%,calc(-100% - 32px))!important}
+header.glass.hdr-solid{background:rgba(18,16,14,.86)}
+@media (prefers-reduced-motion:reduce){header.glass{transition:none}}
 @media (max-width:760px){
 .mbar{transition:transform .3s ease,opacity .3s ease}
 .mbar.off{transform:translateY(calc(100% + 16px));opacity:0;pointer-events:none}
@@ -594,12 +599,13 @@ ${s.isSuspect?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
   }
   var cur = data.filter(function (d) { return d.id === picked; })[0];
   var rightsEl = document.getElementById("rights");
+  var R_IC={"doc": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 21V4a1 1 0 0 1 1-1h8l4 4v14\"/><path d=\"M14 3v5h5\"/><path d=\"M9 12h6M9 16h4\"/></svg>", "mute": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>", "pen": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h16\"/><path d=\"M14.5 4.5l3 3L9 16H6v-3z\"/></svg>", "lawyer": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/><path d=\"M3 13h18\"/></svg>", "pin": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z\"/><circle cx=\"12\" cy=\"9\" r=\"2.5\"/></svg>", "status": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"11\" r=\"2\"/><path d=\"M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M15 10h3M15 13h3\"/></svg>", "scales": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v16M8 20h8M5 7h14\"/><path d=\"M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z\"/></svg>"},R_MAP={search:["doc","mute","pen"],detain:["lawyer","pin","mute"],call:["status","lawyer","mute"],suspect:["doc","lawyer","scales"]};
   rightsEl.innerHTML = cur.rights.map(function (x, i) {
     var r = { n: "0" + (i + 1), right: x.right, action: x.action };
     return `
 <li style="--i: ${i}; position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 22px 0; margin-right: 24px; border-bottom: 1px solid rgba(26,23,20,.1)">
-<span style="display: flex; align-items: center; gap: 10px; font: 700 12px Manrope, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #7A5206">
-<span style="font: 600 22px/1 'Cormorant SC', serif; letter-spacing: 0">${r.n}</span>You have the right</span>
+<span style="display: flex; align-items: center; gap: 12px; font: 700 12px Manrope, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #7A5206">
+<span class="r-ic" aria-hidden="true" style="display: inline-flex; width: 40px; height: 40px; flex: none; align-items: center; justify-content: center; border-radius: 50%; background: rgba(227,168,43,.16); color: #7A5206">${R_IC[(R_MAP[cur.id]||[])[i]]||""}</span>You have the right</span>
 <span class="r-title" style="font: 600 21px/1.3 'Cormorant SC', serif; color: #1A1714">${r.right}</span>
 <span style="font: 500 15px/1.55 Manrope, sans-serif; color: #4A433A">${r.action}</span>
 </li>
@@ -938,6 +944,17 @@ render();
 (function(){var bar=document.querySelector('.mbar'),b=document.querySelector('#top .btn-gold');
 if(!bar||!b||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(e){bar.classList.toggle('off',e[0].isIntersecting);}).observe(b.parentElement);})();
+</script>
+<script>
+/* smart sticky header */
+(function(){var h=document.querySelector('header.glass');if(!h)return;var last=scrollY,tick=false;
+function upd(){var y=scrollY,open=document.querySelector('#mnav.open');
+ h.classList.toggle('hdr-solid',y>40);
+ if(open||y<120||y<last-6){h.classList.remove('hdr-hide');}
+ else if(y>last+6){h.classList.add('hdr-hide');}
+ if(Math.abs(y-last)>6)last=y;tick=false;}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+h.addEventListener('focusin',function(){h.classList.remove('hdr-hide');});upd();})();
 </script>
 </body>
 </html>

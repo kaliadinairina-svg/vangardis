@@ -137,6 +137,8 @@ footer{padding-bottom:96px!important}
 </style>
 
 <style id="short-screens">
+body{text-wrap:pretty}
+
 #rail .svc .ph{max-height:max(180px,calc(100svh - 440px))}
 @media (min-width:761px) and (max-height:820px){
 #services h2,#team h2,#cases h2,#process h2,#faq h2,#contacts h2{font-size:clamp(34px,min(4.6vw,8svh),68px)!important}
@@ -526,7 +528,7 @@ var services = [
       { kind: C, price: "від 12 000 грн", when: "Сталася ДТП", title: "ДТП з потерпілими", img: "images/service-05.webp", pos: "50% 28%", text: "Захищаємо водіїв: експертизи, примирення, відшкодування.", light: "50% 20%" },
       { kind: C, price: "від 30 000 грн", when: "Викликають до НАБУ", title: "Корупційні справи", img: "images/service-06.webp", text: "Провадження НАБУ і ВАКС: аудіоконтроль, експертизи, великі застави.", light: "40% 15%" },
       { kind: C, price: "від 8 000 грн", when: "Я потерпілий", title: "Представництво потерпілих", img: "images/service-07.webp", pos: "55% 72%", zoom: "1.18", text: "Доб’ємося, щоб справу розслідували, а шкоду — відшкодували.", light: "75% 25%" },
-      { kind: C, price: "від 15 000 грн", when: "Справа вже в суді", title: "Апеляція та касація", img: "images/service-08.webp", text: "Підключаємося після іншого адвоката. За 5 робочих днів кажемо, чи є підстави.", light: "35% 30%" },
+      { kind: C, price: "від 15 000 грн", when: "Справа вже в суді", title: "Апеляція та касація", img: "images/service-08.webp", text: "Підключаємося після іншого адвоката і за 5 днів оцінюємо шанси.", light: "35% 30%" },
       { kind: S, price: "від 5 000 грн", when: "Протокол за ст. 130 КУпАП", title: "Адміністративні справи", img: "images/service-09.webp", pos: "50% 34%", text: "Оскаржуємо протоколи й постанови, захищаємо в суді.", light: "55% 30%" },
       { kind: S, price: "від 5 000 грн", when: "Проблеми з ТЦК", title: "Військове право", img: "images/service-10.webp", text: "Відстрочки, оскарження рішень ТЦК і ВЛК, захист прав військових.", light: "65% 20%" },
       { kind: S, price: "від 10 000 грн", when: "Справу закрили", title: "Відшкодування шкоди", img: "images/service-11.webp", text: "Компенсація за незаконне затримання, обшук чи переслідування.", light: "40% 40%" },
@@ -921,5 +923,6 @@ els.forEach(function(e){e.style.minHeight="";});els.forEach(function(e){m=Math.m
 eq();addEventListener("resize",eq);if(document.fonts)document.fonts.ready.then(eq);})();
 </script>
 <script>(function(){function eq(){var t=[].map.call(document.querySelectorAll("#facts > .glass"),function(c){return c.querySelector("span[style*=Cormorant]")}).filter(Boolean);t.forEach(function(e){e.style.minHeight=""});var top={};t.forEach(function(e){var y=Math.round(e.getBoundingClientRect().top);(top[y]=top[y]||[]).push(e)});Object.keys(top).forEach(function(y){var g=top[y],m=0;g.forEach(function(e){m=Math.max(m,e.offsetHeight)});g.forEach(function(e){e.style.minHeight=m+"px"})})}eq();addEventListener("resize",eq);document.fonts&&document.fonts.ready.then(eq)})();</script>
+<script>(function(){function eq(){[1,2].forEach(function(n){var els=document.querySelectorAll("#rail .svc > div:last-child > p:nth-child("+n+")"),m=0;els.forEach(function(e){e.style.minHeight=""});els.forEach(function(e){m=Math.max(m,e.offsetHeight)});els.forEach(function(e){e.style.minHeight=m+"px"})})}eq();addEventListener("resize",eq);document.fonts&&document.fonts.ready.then(eq)})();</script>
 </body>
 </html>

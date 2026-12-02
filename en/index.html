@@ -140,6 +140,8 @@ footer{padding-bottom:96px!important}
 </style>
 
 <style id="short-screens">
+body{text-wrap:pretty}
+
 #rail .svc .ph{max-height:max(180px,calc(100svh - 440px))}
 @media (min-width:761px) and (max-height:820px){
 #services h2,#team h2,#cases h2,#process h2,#faq h2,#contacts h2{font-size:clamp(34px,min(4.6vw,8svh),68px)!important}
@@ -924,5 +926,6 @@ els.forEach(function(e){e.style.minHeight="";});els.forEach(function(e){m=Math.m
 eq();addEventListener("resize",eq);if(document.fonts)document.fonts.ready.then(eq);})();
 </script>
 <script>(function(){function eq(){var t=[].map.call(document.querySelectorAll("#facts > .glass"),function(c){return c.querySelector("span[style*=Cormorant]")}).filter(Boolean);t.forEach(function(e){e.style.minHeight=""});var top={};t.forEach(function(e){var y=Math.round(e.getBoundingClientRect().top);(top[y]=top[y]||[]).push(e)});Object.keys(top).forEach(function(y){var g=top[y],m=0;g.forEach(function(e){m=Math.max(m,e.offsetHeight)});g.forEach(function(e){e.style.minHeight=m+"px"})})}eq();addEventListener("resize",eq);document.fonts&&document.fonts.ready.then(eq)})();</script>
+<script>(function(){function eq(){[1,2].forEach(function(n){var els=document.querySelectorAll("#rail .svc > div:last-child > p:nth-child("+n+")"),m=0;els.forEach(function(e){e.style.minHeight=""});els.forEach(function(e){m=Math.max(m,e.offsetHeight)});els.forEach(function(e){e.style.minHeight=m+"px"})})}eq();addEventListener("resize",eq);document.fonts&&document.fonts.ready.then(eq)})();</script>
 </body>
 </html>

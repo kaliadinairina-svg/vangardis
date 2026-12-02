@@ -171,6 +171,8 @@ footer{padding-bottom:96px!important}
 #rail .svc > div:last-child{flex:1;display:flex;flex-direction:column}
 #rail .svc > div:last-child > p:nth-child(2){margin-bottom:16px!important}
 #rail .svc > div:last-child > div{margin-top:auto!important}
+/* team: when the photo is cropped to fit the screen, keep the head in frame */
+#team-list > article .ph img{object-position:50% 12%}
 /* smart sticky header: hides on scroll down, returns on scroll up */
 header.glass{position:fixed!important;transition:transform .35s cubic-bezier(.22,.7,.28,1),background-color .3s ease}
 header.glass.hdr-hide{transform:translate(-50%,calc(-100% - 32px))!important}
@@ -731,7 +733,7 @@ render();
       var max=r.scrollWidth-r.clientWidth,
           atStart=r.scrollLeft<=2, atEnd=r.scrollLeft>=max-2||max<=2;
       prev.disabled=atStart; next.disabled=atEnd;
-      r.style.setProperty("--fadeL",atStart?"0px":"64px");
+      r.style.setProperty("--fadeL","0px");
       r.style.setProperty("--fadeR",atEnd?"0px":"90px");
     }
     r.addEventListener("scroll",upd,{passive:true});

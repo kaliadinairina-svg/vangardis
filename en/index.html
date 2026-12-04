@@ -119,6 +119,7 @@ footer{padding-bottom:96px!important}
 
 /* site fixes */
 .acc-break{display:block}
+@media (max-width:1020px){.d-br{display:none}}
 /* rails: whole cards per view */
 #rail>.svc,#team-list>article,#cases-list>article{flex:0 0 calc((100% - (var(--n) - 1) * 24px) / var(--n))!important}
 #rail{--n:1.2}#team-list{--n:1.3}#cases-list{--n:1.1}
@@ -419,7 +420,7 @@ Call an attorney</a>
 <div style="position: relative; max-width: 1320px; margin: 0 auto">
 <div class="lead-row" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
 <p style="flex: 1 1 260px; margin: 0; font: 600 13px/1.7 Manrope, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #E3A82B">How we work</p>
-<h2 style="flex: 999 1 640px; margin: 0; font: 500 clamp(28px, 2.94vw, 42px)/1.2 'Cormorant SC', serif">From the first call to the decision in your case: four steps. <span class="acc-break" style="color: #E3A82B">We walk through them with you and explain each one before we take it.</span></h2>
+<h2 style="flex: 999 1 640px; margin: 0; font: 500 clamp(28px, 2.94vw, 42px)/1.2 'Cormorant SC', serif">Four steps from the first call to a decision. <span class="acc-break" style="color: #E3A82B">We walk through them with you<br class="d-br"> and explain each one before we take it.</span></h2>
 </div>
 <div class="path">
 <div class="st"><span class="num" aria-hidden="true">01</span><h3>Call or request</h3><p class="sd">An attorney picks up straight away. Not a secretary, not a chatbot.</p></div>

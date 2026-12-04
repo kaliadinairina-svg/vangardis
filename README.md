@@ -82,8 +82,8 @@
 ├── index.html        головна: розмітка, стилі та скрипти
 ├── privacy.html      політика конфіденційності
 ├── en/               англійська версія (index.html, privacy.html)
-├── preview.jpg       картка прев’ю для месенджерів (og:image), UA
-├── preview-en.jpg    картка прев’ю, EN
+├── og-ua-v2.jpg      картка прев’ю для месенджерів (og:image), UA
+├── og-en-v2.jpg      картка прев’ю, EN
 ├── images/           фотографії (21 файл, здебільшого WebP)
 ├── media/            відео першого екрана та постер
 ├── .gitignore

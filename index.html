@@ -116,6 +116,7 @@ footer{padding-bottom:96px!important}
 
 /* site fixes */
 .acc-break{display:block}
+@media (max-width:1020px){.d-br{display:none}}
 /* rails: whole cards per view */
 #rail>.svc,#team-list>article,#cases-list>article{flex:0 0 calc((100% - (var(--n) - 1) * 24px) / var(--n))!important}
 #rail{--n:1.2}#team-list{--n:1.3}#cases-list{--n:1.1}
@@ -416,7 +417,7 @@ font:600 16px Manrope,sans-serif;transition:background-color .18s ease,color .18
 <div style="position: relative; max-width: 1320px; margin: 0 auto">
 <div class="lead-row" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
 <p style="flex: 1 1 260px; margin: 0; font: 600 13px/1.7 Manrope, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #E3A82B">Як ми працюємо</p>
-<h2 style="flex: 999 1 640px; margin: 0; font: 500 clamp(30px, 3.2vw, 46px)/1.2 'Cormorant SC', serif">Чотири кроки від першого дзвінка до рішення у справі. <span class="acc-break" style="color: #E3A82B">Ми проходимо їх разом з вами і пояснюємо кожен, перш ніж зробити.</span></h2>
+<h2 style="flex: 999 1 640px; margin: 0; font: 500 clamp(30px, 3.2vw, 46px)/1.2 'Cormorant SC', serif">Чотири кроки від дзвінка до рішення. <span class="acc-break" style="color: #E3A82B">Ми проходимо їх разом з вами<br class="d-br"> і пояснюємо кожен, перш ніж зробити.</span></h2>
 </div>
 <div class="path">
 <div class="st"><span class="num" aria-hidden="true">01</span><h3>Дзвінок або заявка</h3><p class="sd">Відповідає одразу адвокат, а не секретар чи чат-бот.</p></div>
